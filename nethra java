@@ -1,0 +1,281 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Main {
+
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        System.out.println("===== ARRAY PRACTICE - 8 QUESTIONS =====");
+        System.out.println("1. Get 20 numbers and find even/odd count");
+        System.out.println("2. Get array input and print array");
+        System.out.println("3. Linear search");
+        System.out.println("4. Binary search");
+        System.out.println("5. Sum, Average, Minimum, Maximum");
+        System.out.println("6. Print array in reverse and find length");
+        System.out.println("7. Count and print odd/even numbers");
+        System.out.println("8. Get array input and perform Bubble Sort");
+        System.out.print("Enter question number (1-8): ");
+
+        int choice = sc.nextInt();
+
+        switch (choice) {
+            case 1:
+                question1();
+                break;
+            case 2:
+                question2();
+                break;
+            case 3:
+                question3();
+                break;
+            case 4:
+                question4();
+                break;
+            case 5:
+                question5();
+                break;
+            case 6:
+                question6();
+                break;
+            case 7:
+                question7();
+                break;
+            case 8:
+                question8();
+                break;
+            default:
+                System.out.println("Invalid question number.");
+        }
+
+        sc.close();
+    }
+
+    // 1. Get 20 numbers and find even/odd count
+    static void question1() {
+        int[] arr = new int[20];
+        int evenCount = 0;
+        int oddCount = 0;
+
+        System.out.println("Enter 20 numbers:");
+
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = sc.nextInt();
+
+            if (arr[i] % 2 == 0) {
+                evenCount++;
+            } else {
+                oddCount++;
+            }
+        }
+
+        System.out.println("Even numbers count = " + evenCount);
+        System.out.println("Odd numbers count = " + oddCount);
+    }
+
+    // 2. Get array input and print array
+    static void question2() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter " + n + " elements:");
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.println("Array = " + Arrays.toString(arr));
+    }
+
+    // 3. Linear search
+    static void question3() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter value to search: ");
+        int key = sc.nextInt();
+
+        int position = -1;
+
+        for (int i = 0; i < n; i++) {
+            if (arr[i] == key) {
+                position = i;
+                break;
+            }
+        }
+
+        if (position != -1) {
+            System.out.println("Element found at index " + position);
+        } else {
+            System.out.println("Element not found");
+        }
+    }
+
+    // 4. Binary search
+    static void question4() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        Arrays.sort(arr);
+
+        System.out.println("Sorted array = " + Arrays.toString(arr));
+
+        System.out.print("Enter value to search: ");
+        int key = sc.nextInt();
+
+        int left = 0;
+        int right = n - 1;
+        int position = -1;
+
+        while (left <= right) {
+            int mid = (left + right) / 2;
+
+            if (arr[mid] == key) {
+                position = mid;
+                break;
+            } else if (arr[mid] < key) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        if (position != -1) {
+            System.out.println("Element found at index " + position);
+        } else {
+            System.out.println("Element not found");
+        }
+    }
+
+    // 5. Sum, Average, Minimum, Maximum
+    static void question5() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int sum = 0;
+        int min = arr[0];
+        int max = arr[0];
+
+        for (int value : arr) {
+            sum += value;
+            min = Math.min(min, value);
+            max = Math.max(max, value);
+        }
+
+        double average = (double) sum / n;
+
+        System.out.println("Sum = " + sum);
+        System.out.println("Average = " + average);
+        System.out.println("Minimum = " + min);
+        System.out.println("Maximum = " + max);
+    }
+
+    // 6. Print array in reverse and find length
+    static void question6() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.println("Array length = " + arr.length);
+
+        System.out.print("Reverse array = ");
+        for (int i = arr.length - 1; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+
+    // 7. Count and print odd/even numbers
+    static void question7() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int evenCount = 0;
+        int oddCount = 0;
+
+        System.out.print("Even numbers: ");
+        for (int value : arr) {
+            if (value % 2 == 0) {
+                System.out.print(value + " ");
+                evenCount++;
+            }
+        }
+
+        System.out.println();
+
+        System.out.print("Odd numbers: ");
+        for (int value : arr) {
+            if (value % 2 != 0) {
+                System.out.print(value + " ");
+                oddCount++;
+            }
+        }
+
+        System.out.println();
+        System.out.println("Even count = " + evenCount);
+        System.out.println("Odd count = " + oddCount);
+    }
+
+    // 8. Get array input and perform Bubble Sort
+    static void question8() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter " + n + " elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - 1 - i; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+
+        System.out.println("Bubble sorted array = " + Arrays.toString(arr));
+    }
+}
